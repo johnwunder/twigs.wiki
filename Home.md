@@ -4,5 +4,5 @@ Welcome to the twigs wiki!
 
 ### Approaches
 
-[Traditional](traditional)
+[Traditional](traditional)  
 [Independent Data Model](data-model)
