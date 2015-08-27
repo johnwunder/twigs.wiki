@@ -124,6 +124,7 @@ An example:
     "version": "1"
   }
 }
+```
 
 #### Request COAs
 
