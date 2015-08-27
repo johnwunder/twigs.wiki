@@ -2,4 +2,7 @@ Welcome to the twigs wiki!
 
 ## Brainstorming
 
-[Use Cases](use-cases)
+### Approaches
+
+[Traditional](traditional)
+[Independent Data Model](data-model)
