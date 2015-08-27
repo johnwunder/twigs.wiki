@@ -1,0 +1,122 @@
+## Layered Approach
+
+In this approach, the CTI data specifications (STIX and CybOX) are represented in 3-4 layers:
+
+* A platform-independent data model
+* A bound data model
+* One or more "mix-ins", independent of the CTI specifications themselves
+* Many interface control data models
+
+### Independent Data Model
+The Twigs data model is defined using a representation-independent format. The top-level objects are described in terms of the actual data elements that describe the data itself. In other words, things like IDs, versioning, marking, and other metadata are not included.
+
+The data model also describes relationships between the top-level types, including the vocabulary.
+
+The independent data model could be used as inspiration for designs but is not directly implemented in tooling. It does not require fields and has no compliance requirements.
+
+### Bound data model
+
+Each top-level object in the data model is bound to JSON via the JSON-binding specification. This contains all of the fields from the independent data model plus the implementation messiness: IDs, marking, etc.
+
+Each of those is fully described regardless of which top-level object it applies to. Thus, top-level objects can be processed agnostically if desired.
+
+Much like the independent data model, the bound data model is not implemented in tooling. It DOES, however, require certain fields and compliance is required for any interfaces that implement objects from the bound data model.
+
+### Mix-ins
+
+Potentially, we could support other "mix-in" capabilities in certain interfaces. For example, a versioning "mix-in" would allow versioning on that interface. A data markings mix-in could support data markings.
+
+This is not fully thought through.
+
+### Interface Control
+
+Finally, interfaces are defined that reference top-level constructs and describe how they are exchanged. Some of these interfaces (e.g. accept indicators) would be defined by the CTI standard while others would be defined by individual tools implementing the standard.
+
+Interfaces would almost certainly be tied to TAXII messages/channels/whatever.
+
+## Example
+
+As an example, think about incident response.
+
+### Independent Data Model
+
+The independent data model defines the top-level constructs *independent of this process*:
+
+- Incident (simplified for this example)
+  - Properties
+    - Title
+    - Description
+    - Status
+    - Activity
+  - Relationships
+    - related: Incident
+    - leveraged: TTP
+    - attributed: Threat Actor, Campaign
+- TTP
+  - Properties
+    - Title
+    - Description
+    - Etc.
+  - Relationships
+    - related: TTP
+    - suggested: COA
+- Etc.
+
+### Bound Data Model
+
+The bound data model, again defined independent of this use case, describes the messy implementation details of each top-level object:
+
+- ID
+- Created_At
+- Updated_At
+
+### Mix-ins
+
+Mix-ins are defined separate from the specific use case but applied only to relevant interfaces. For example, this use case would require:
+
+- Handling
+- Versioning
+
+Other use cases (returning sightings) may not require versioning. The actual implementation of this would be a combination of extra data model fields and a specification for how those fields must be handled. It may even wrap some of the top-level objects.
+
+### Interface Control
+
+The interfaces required for incident response might be:
+
+#### Share Incident
+
+Specifies the sharing of a single incident. Includes the handling and versioning mixins.
+
+**TODO: What about related constructs? Are they passed at the same time, or do you just pass the relationships and require them to go back for the details?**
+
+The definition would be something like:
+
+```
+{
+  "incident": { "object": "/stix/incident" },
+  "relationships": { "array": "/stix/relationship" },
+  "versioning": { "object": "/base/versioning" },
+  "marking": { "object": "/base/marking" }
+}
+```
+
+An example:
+
+```
+{
+  "incident": {
+    "id": "1234",
+    "title": "Some incident",
+    "status": "Open"
+  },
+  "relationships": [
+    {
+      "from": "1234",
+      "to": "4321",
+      "type": "indicated"
+    }
+  ],
+  "versioning": {
+    "version": "1"
+  }
+}
