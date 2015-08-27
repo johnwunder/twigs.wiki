@@ -2,7 +2,7 @@ In this approach, the CTI data specifications (STIX and CybOX) are represented i
 
 * A platform-independent data model
 * A bound data model
-* One or more "mix-ins", independent of the CTI specifications themselves
+* One or more "mix-ins", independent of the CTI objects
 * Many interface control data models
 
 # Definition
