@@ -25,7 +25,7 @@ __incident__
   * leveraged-ttp: malware, attack-pattern
   * suggested-coa: coa
 
-**exact fields are just an example**
+*exact fields are just an example*
 
 # Bound data model
 
@@ -37,7 +37,7 @@ Each top-level object in the data model is bound to JSON via the JSON-binding sp
 * markings
 * information_source
 
-**exact fields are just an example**
+*exact fields are just an example*
 
 The binding is applied to all top-level objects identically. Indicators get the same implementation fields as campaigns, threat actors, COAs, etc.
 
