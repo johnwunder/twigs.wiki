@@ -1,4 +1,4 @@
-## Layered Approach
+# Layered Approach
 
 In this approach, the CTI data specifications (STIX and CybOX) are represented in 3-4 layers:
 
