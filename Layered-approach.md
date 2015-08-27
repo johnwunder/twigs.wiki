@@ -20,7 +20,7 @@ Each top-level object in the data model is bound to JSON via the JSON-binding sp
 
 The binding is applied to all top-level objects identically. So, for example, all top-level objects will have IDs, timestamps, etc.
 
-Much like the independent data model, the bound data model is not implemented in tooling. It DOES, however, require certain fields and compliance is required for any interfaces that implement objects from the bound data model.
+Much like the independent data model, the bound data model is not implemented in tooling. It DOES, however, require certain fields and interfaces must comply with the bound data model.
 
 ### Mix-ins
 
@@ -32,7 +32,7 @@ This is not fully thought through.
 
 Finally, interfaces are defined that reference top-level constructs and describe how they are exchanged. Some of these interfaces (e.g. accept indicators) would be defined by the CTI standard while others would be defined by individual tools implementing the standard.
 
-Interfaces would almost certainly be tied to TAXII messages/channels/whatever.
+Interfaces would almost certainly be tied to TAXII messages/channels/whatever. Tools would assert compliance against interfaces (as either producer or consumer).
 
 # Example
 
