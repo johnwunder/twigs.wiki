@@ -51,6 +51,6 @@ Messages could either be defined in STIX and referenced by TAXII or just defined
 
 An example one-way message:
 
-__Share Campaign__
-campaign: *directly embed campaign from the bound data model*
-relationships: *array of relationships directly from the bound data model*
+__Share Campaign__  
+campaign: *directly embed campaign from the bound data model*  
+relationships: *array of relationships directly from the bound data model*  
