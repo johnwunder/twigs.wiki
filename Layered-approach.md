@@ -95,7 +95,7 @@ Specifies the sharing of a single incident. Includes the handling and versioning
 
 The definition would be something like:
 
-```
+```json
 {
   "incident": { "object": "/stix/incident" },
   "relationships": { "array": "/stix/relationship" },
@@ -106,7 +106,7 @@ The definition would be something like:
 
 An example:
 
-```
+```json
 {
   "incident": {
     "id": "1234",
@@ -136,7 +136,7 @@ Specifies the request for COAs relevant to a given set of TTPs (and how applicab
 
 Response would be something along the lines of:
 
-```
+```json
 {
   "courses_of_action": { "object": "/stix/course_of_action" },
   "relationships": { "array": "/stix/relationship" },
