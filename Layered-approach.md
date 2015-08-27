@@ -16,9 +16,9 @@ The independent data model could be used as inspiration for designs but is not d
 
 ### Bound data model
 
-Each top-level object in the data model is bound to JSON via the JSON-binding specification. This contains all of the fields from the independent data model plus the implementation messiness: IDs, marking, etc.
+Each top-level object in the data model is bound to JSON via the JSON-binding specification. This contains all of the fields from the independent data model plus the implementation messiness: IDs, timestamps, etc.
 
-Each of those is fully described regardless of which top-level object it applies to. Thus, top-level objects can be processed agnostically if desired.
+The binding is applied to all top-level objects identically. So, for example, all top-level objects will have IDs, timestamps, etc.
 
 Much like the independent data model, the bound data model is not implemented in tooling. It DOES, however, require certain fields and compliance is required for any interfaces that implement objects from the bound data model.
 
