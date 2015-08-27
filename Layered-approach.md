@@ -1,11 +1,11 @@
-# Layered Approach
-
 In this approach, the CTI data specifications (STIX and CybOX) are represented in 3-4 layers:
 
 * A platform-independent data model
 * A bound data model
 * One or more "mix-ins", independent of the CTI specifications themselves
 * Many interface control data models
+
+# Definition
 
 ### Independent Data Model
 The Twigs data model is defined using a representation-independent format. The top-level objects are described in terms of the actual data elements that describe the data itself. In other words, things like IDs, versioning, marking, and other metadata are not included.
@@ -34,7 +34,7 @@ Finally, interfaces are defined that reference top-level constructs and describe
 
 Interfaces would almost certainly be tied to TAXII messages/channels/whatever.
 
-## Example
+# Example
 
 As an example, think about incident response.
 
@@ -69,6 +69,7 @@ The bound data model, again defined independent of this use case, describes the 
 - ID
 - Created_At
 - Updated_At
+- Information_Source
 
 ### Mix-ins
 
@@ -84,6 +85,9 @@ Other use cases (returning sightings) may not require versioning. The actual imp
 The interfaces required for incident response might be:
 
 #### Share Incident
+
+**Mechanism: Push**  
+**Params: N/A**
 
 Specifies the sharing of a single incident. Includes the handling and versioning mixins.
 
@@ -120,3 +124,22 @@ An example:
     "version": "1"
   }
 }
+
+#### Request COAs
+
+**Mechanism: Query**  
+**Params: Array<TTP ids>**
+
+Specifies the request for COAs relevant to a given set of TTPs (and how applicable they are, based on relationships).
+
+**TODO: Is this a good idea? Notice that not all data fields are defined in the high-level model**
+
+Response would be something along the lines of:
+
+```
+{
+  "courses_of_action": { "object": "/stix/course_of_action" },
+  "relationships": { "array": "/stix/relationship" },
+  "marking": { "object": "/base/marking" }
+}
+```
