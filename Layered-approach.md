@@ -78,15 +78,17 @@ Defining top-level objects once (rather than individually in messages) means the
 
 # Messages
 
-Finally, messages are defined using the constructs from the bound data model. Messages are either one-way (i.e. a push) or two-way (query/response). Query/response messages may have parameters that are represented outside of the actual CTI data model. All messages could inherit common attributes, like a list of markings or information sources.
+Finally, messages are defined using the constructs from the bound data model. Messages are either **unidirectional** (i.e. party one sends something to party two) or **request/response** (i.e. party one asks party two something, and party two responds). Request/response messages may have parameters that are represented outside of the actual CTI data model.
+
+All messages could inherit common attributes, like a list of markings or information sources.
 
 Implementation of Twigs takes place entirely at the message level. Twigs itself defines core messages that are conformed to individually and can be extensible to support new message types.
 
 ## Examples
 
-### One Way Message: Share Campaign
+### Unidirectional: Share Campaign
 
-**Docs:** Unsolicited push of a campaign and any relevant relationships. Relationships in the list MUST all originate from the campaign.  
+**Docs:** Contains one campaign and any relevant relationships. Relationships in the list MUST all originate from the campaign.  
 **Request Params:** N/A  
 **Response**  
 ```json
@@ -107,7 +109,7 @@ Implementation of Twigs takes place entirely at the message level. Twigs itself 
 }
 ```
 
-### Query/Response: Request COAs for TTPs
+### Request/Response: Request COAs for TTPs
 
 **Docs**: Requests the list of COAs applicable to the passed TTP IDs. Returns the full list of applicable COAs as well as a list of relationships. The relationships MUST be `suggested-coa` with a `from` of a TTP in the passed list and a `to` of a COA in the response COAs. These relationships are used to done applicability of the COA to which TTPs.  
 **Request Params:** ```ttps=array<ttp id>```  
