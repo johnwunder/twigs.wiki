@@ -111,7 +111,7 @@ Implementation of Twigs takes place entirely at the message level. Twigs itself 
 
 ### Request/Response: Request COAs for TTPs
 
-**Docs**: Requests the list of COAs applicable to the passed TTP IDs. Returns the full list of applicable COAs as well as a list of relationships. The relationships MUST be `suggested-coa` with a `from` of a TTP in the passed list and a `to` of a COA in the response COAs. These relationships are used to done applicability of the COA to which TTPs.  
+**Docs**: Requests the list of COAs applicable to the passed TTP IDs. Returns the full list of applicable COAs as well as a list of relationships. The relationships MUST be `suggested-coa` with a `from` of a TTP in the passed list and a `to` of a COA in the response COAs. These relationships are used to denote applicability of the COA to which TTPs.  
 **Request Params:** ```ttps=array<ttp id>```  
 **Response**  
 ```json
