@@ -13,9 +13,8 @@ Each top-level object in the Twigs data model is defined in a representation-ind
 
 The abstract data model has no conformance requirements and is never directly implemented in tooling.
 
-## Example
+## Example - Incident
 
-__incident__
 * Properties
   * title (text)
   * description (text)
@@ -53,9 +52,7 @@ The binding is applied to all top-level objects identically. Indicators get the 
 
 Much like the independent data model, the bound data model is not implemented in tooling and has no conformance requirements.
 
-## Example
-
-In JSON Schema, the above incident could look something like:
+## Example - Incident
 
 ```JSON
 {
@@ -87,11 +84,9 @@ Finally, messages are defined using the constructs from the bound data model. Me
 
 Implementation of Twigs takes place entirely at the message level. Twigs itself defines core messages that are conformed to individually and can be extensible to support new message types.
 
-## Example
+## Examples
 
-An example one-way message:
-
-### Share Campaign
+### One Way Message: Share Campaign
 
 **Docs:** Unsolicited push of a campaign and any relevant relationships. Relationships in the list MUST all originate from the campaign.  
 **Request Params:** N/A  
@@ -114,10 +109,7 @@ An example one-way message:
 }
 ```
 
-An example query/response message:
-
-
-### Request COAs
+### Query/Response: Request COAs for TTPs
 
 **Docs**: Requests the list of COAs applicable to the passed TTP IDs. Returns the full list of applicable COAs as well as a list of relationships. The relationships MUST be `suggested-coa` with a `from` of a TTP in the passed list and a `to` of a COA in the response COAs. These relationships are used to done applicability of the COA to which TTPs.  
 **Request Params:** ```ttps=array<ttp id>```  
