@@ -65,21 +65,22 @@ In JSON Schema, the above incident could look something like:
 ```JSON
 {
   "properties": {
-    "id":                {"type": "string"},
-    "version":           {"type": "integer"},
-    "marking_refs":      {"type": "array",
+    "id":                 {"type": "string"},
+    "version":            {"type": "integer"},
+    "marking_refs":       {"type": "array",
                             "items": {"type": "string"}},
-    "information_source: {"type": "object"},
-    "title":             {"type": "string"},
-    "description":       {"type": "string"},
-    "status":            {"type": "string",
+    "information_source": {"type": "object"},
+    "title":              {"type": "string"},
+    "description":        {"type": "string"},
+    "status":             {"type": "string",
                             "enum": ["open", "closed"]},
-    "affected_assets":   {"type": "object"},
-    "external_ids":      {"type": "array",
+    "affected_assets":    {"type": "object"},
+    "external_ids":       {"type": "array",
                             "items": {"type": "string"}},
-    "activity":          {"type": "object"}
+    "activity":           {"type": "object"}
   }
 }
+```
     
 ## Motivation
 
