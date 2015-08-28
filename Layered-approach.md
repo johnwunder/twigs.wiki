@@ -97,7 +97,7 @@ An example query/response message:
 ### Request COAs
 
 **Docs**: Requests the list of COAs applicable to the passed TTP IDs. Returns the full list of applicable COAs as well as a list of relationships. The relationships MUST be `suggested-coa` with a `from` of a TTP in the passed list and a `to` of a COA in the response COAs. These relationships are used to done applicability of the COA to which TTPs.  
-**Request Params:** ```array<ttp id>```  
+**Request Params:** ```ttps=array<ttp id>```  
 **Response**  
 ```json
 {
@@ -115,3 +115,14 @@ An example query/response message:
   }
 }
 ```
+
+## Motivation
+
+By tying conformance to specific message types you ensure that tools can state **exactly** what they support. This also helps prevent the "I don't know where to start" problem: because support is tied to messages you can just say "start at relevant messages".
+
+This also allows for easy specification of "profiles"...because a profile is simply a message type or set of message types. The downside is you can't conform to STIX as a whole, though I would argue you can't really do that anyway now so it's not a downside compared to any realistic scenario.
+
+## Issues/Challenges
+
+* How do messages relate to TAXII channels and groups?
+* Is the approach too complicated? Potentially, but I think that can be mitigated by transparently including the higher layers in the lower layers so people implementing the lower layers don't even really need to know the high layers exist. This could be done automatically if we use compatible modeling tools.
