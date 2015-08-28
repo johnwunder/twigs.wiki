@@ -17,11 +17,11 @@ The abstract data model has no conformance requirements and is never directly im
 
 __incident__
 * Properties
-  * title
-  * description
-  * status
+  * title (text)
+  * description (text)
+  * status (text, open or closed)
   * affected_assets (sub-object)
-  * external_ids
+  * external_ids (list of strings)
   * activity (sub-object)
 * Relationships
   * attributed-to: threat_actor, campaign
@@ -46,12 +46,6 @@ It also makes it easier to drive feedback at the appropriate level: analysts foc
 
 Each top-level object in the data model is bound to a specific JSON representation via the JSON-binding specification. This contains all of the fields from the abstract data model for that object plus implementation details common to all top-level objects.
 
-The binding is applied to all top-level objects identically. Indicators get the same implementation fields as campaigns, threat actors, COAs, etc.
-
-Much like the independent data model, the bound data model is not implemented in tooling and has no conformance requirements.
-
-## Example
-
 This is not an exact list, but the bound data model would contain something like:
 
 * id
@@ -60,13 +54,40 @@ This is not an exact list, but the bound data model would contain something like
 * markings
 * information_source
 
+The binding is applied to all top-level objects identically. Indicators get the same implementation fields as campaigns, threat actors, COAs, etc.
+
+Much like the independent data model, the bound data model is not implemented in tooling and has no conformance requirements.
+
+## Example
+
+In JSON Schema, the above incident could look something like:
+
+```JSON
+{
+  "properties": {
+    "id":                {"type": "string"},
+    "version":           {"type": "integer"},
+    "marking_refs":      {"type": "array",
+                            "items": {"type": "string"}},
+    "information_source: {"type": "object"},
+    "title":             {"type": "string"},
+    "description":       {"type": "string"},
+    "status":            {"type": "string",
+                            "enum": ["open", "closed"]},
+    "affected_assets":   {"type": "object"},
+    "external_ids":      {"type": "array",
+                            "items": {"type": "string"}},
+    "activity":          {"type": "object"}
+  }
+}
+    
 ## Motivation
 
 Defining top-level objects once (rather than individually in messages) means they're implemented identically across all message types. It also allows for re-use to create message types that are not defined by the CTI specifications.
 
 # Messages
 
-Finally, messages are defined using the constructs from the bound data model. Messages are either one-way (i.e. a push) or two-way (query/response). Query/response messages may have parameters that are represented outside of the actual CTI data model.
+Finally, messages are defined using the constructs from the bound data model. Messages are either one-way (i.e. a push) or two-way (query/response). Query/response messages may have parameters that are represented outside of the actual CTI data model. All messages could inherit common attributes, like a list of markings or information sources.
 
 Implementation of Twigs takes place entirely at the message level. Twigs itself defines core messages that are conformed to individually and can be extensible to support new message types.
 
@@ -86,6 +107,12 @@ An example one-way message:
     "type": "array",
     "items": {
       "type": {"$ref": "/stix/relationship"}
+    }
+  },
+  "markings":{ 
+    "type": "array",
+    "items": {
+      "type": {"$ref": "/stix/marking"}
     }
   }
 }
@@ -111,6 +138,12 @@ An example query/response message:
     "type": "array",
     "items": {
       "type": {"$ref": "/stix/relationship"}
+    }
+  },
+  "markings":{ 
+    "type": "array",
+    "items": {
+      "type": {"$ref": "/stix/marking"}
     }
   }
 }
