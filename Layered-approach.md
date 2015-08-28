@@ -74,14 +74,14 @@ Implementation of Twigs takes place entirely at the message level. Twigs itself 
 
 An example one-way message:
 
-__Share Campaign__  
+### Share Campaign
 
 **Docs:** Unsolicited push of a campaign and any relevant relationships. Relationships in the list MUST all originate from the campaign.  
 **Request Params:** N/A  
 **Response**  
 ```json
 {
-  "campaign": {"$ref": "/stix/campaign"}
+  "campaign": {"$ref": "/stix/campaign"},
   "relationships": {
     "type": "array",
     "items": {
@@ -93,15 +93,20 @@ __Share Campaign__
 
 An example query/response message:
 
-__Request COAs__
+
+### Request COAs
 
 **Docs**: Requests the list of COAs applicable to the passed TTP IDs. Returns the full list of applicable COAs as well as a list of relationships. The relationships MUST be `suggested-coa` with a `from` of a TTP in the passed list and a `to` of a COA in the response COAs. These relationships are used to done applicability of the COA to which TTPs.  
-**Request Params:** ```array<ttp id>```
-**Response**
-
+**Request Params:** ```array<ttp id>```  
+**Response**  
 ```json
 {
-  "courses_of_action": {"$ref": "/stix/course-of-action"}
+  "courses_of_action":{ 
+    "type": "array",
+    "items": {
+      "type": {"$ref": "/stix/course-of-action"}
+    }
+  },
   "relationships": {
     "type": "array",
     "items": {
