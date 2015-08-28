@@ -1,15 +1,19 @@
-In this approach, the CTI data specifications (STIX and CybOX) are represented in 3-4 layers:
+In this approach, the CTI data specifications (STIX and CybOX) are represented in 3 layers:
 
-* An abstract data model, containing only domain information
-* A (single) binding of each object in that data model to an implementation in JSON
-* Many message definitions
+* An abstract data model, containing only cybersecurity domain information
+* A (single) binding of each object in that data model to an implementation in JSON, containing all fields from the abstract data model plus additional implementation details common to all top-level objects
+* Many message definitions that leverage the bound data model objects and combine them in various ways
 
 # Abstract Data Model
-Each top-level object in the Twigs data model is defined in a representation-independent format. These definitions include the properties of that object and the relationships from that object to other top-level objects.
+Each top-level object in the Twigs data model is defined in a representation-independent format. These definitions include:
 
-The abstract data model has no conformance requirements and is never implemented in tooling. In practice, this might be more a way of talking about the data model than actually publishing it...it keeps analysts working at the "what to represent" level and developers at the "how to move data around" level.
+* the properties of that object
+* the relationships from that object to other top-level objects
+* required fields
 
-As an example:
+The abstract data model has no conformance requirements and is never directly implemented in tooling.
+
+## Example
 
 __incident__
 * Properties
@@ -25,11 +29,30 @@ __incident__
   * leveraged-ttp: malware, attack-pattern
   * suggested-coa: coa
 
-*exact fields are just an example*
+*this is an example, pay no attention to the exact fields and relationships*
+
+## Motivation
+
+In the current STIX "abstract" data model there are many implementation details: versioning, IDs, data markings. This violates separation of concerns: the abstract incident object should only care about domain information, not how it gets versioned.
+
+It also makes it easier to drive feedback at the appropriate level: analysts focus on the abstract data model (and define requirements for the implementation), developers focus on the implementation details.
+
+## Issues/Concerns
+
+* References: How do you specify an ID relationship if the ID is in the implementation details? *Solved by using observable_ref as the field name rather than ID*
+* It's difficult to inject implementation details lower than the top-level object in this approach. Things get messier.
 
 # Bound data model
 
-Each top-level object in the data model is bound to JSON via the JSON-binding specification. This contains all of the fields from the independent data model plus the associated implementation details. For example, it would contain something like:
+Each top-level object in the data model is bound to a specific JSON representation via the JSON-binding specification. This contains all of the fields from the abstract data model for that object plus implementation details common to all top-level objects.
+
+The binding is applied to all top-level objects identically. Indicators get the same implementation fields as campaigns, threat actors, COAs, etc.
+
+Much like the independent data model, the bound data model is not implemented in tooling and has no conformance requirements.
+
+## Example
+
+This is not an exact list, but the bound data model would contain something like:
 
 * id
 * version
@@ -37,20 +60,53 @@ Each top-level object in the data model is bound to JSON via the JSON-binding sp
 * markings
 * information_source
 
-*exact fields are just an example*
+## Motivation
 
-The binding is applied to all top-level objects identically. Indicators get the same implementation fields as campaigns, threat actors, COAs, etc.
-
-Much like the independent data model, the bound data model is not implemented in tooling. It does, however, have conformance requirements (e.g. required fields) that are inherited by interfaces referencing the data model.
+Defining top-level objects once (rather than individually in messages) means they're implemented identically across all message types. It also allows for re-use to create message types that are not defined by the CTI specifications.
 
 # Messages
 
-Finally, messages are defined using the constructs from the bound data model. Messages are either one-way (i.e. a push) or two-way (query/response).
+Finally, messages are defined using the constructs from the bound data model. Messages are either one-way (i.e. a push) or two-way (query/response). Query/response messages may have parameters that are represented outside of the actual CTI data model.
 
-Messages could either be defined in STIX and referenced by TAXII or just defined in TAXII. At some level it doesn't matter because it's all CTI.
+Implementation of Twigs takes place entirely at the message level. Twigs itself defines core messages that are conformed to individually and can be extensible to support new message types.
+
+## Example
 
 An example one-way message:
 
 __Share Campaign__  
-campaign: *directly embed campaign from the bound data model*  
-relationships: *array of relationships directly from the bound data model*  
+
+**Docs:** Unsolicited push of a campaign and any relevant relationships. Relationships in the list MUST all originate from the campaign.  
+**Request Params:** N/A  
+**Response**  
+```json
+{
+  "campaign": {"$ref": "/stix/campaign"}
+  "relationships": {
+    "type": "array",
+    "items": {
+      "type": {"$ref": "/stix/relationship"}
+    }
+  }
+}
+```
+
+An example query/response message:
+
+__Request COAs__
+
+**Docs**: Requests the list of COAs applicable to the passed TTP IDs. Returns the full list of applicable COAs as well as a list of relationships. The relationships MUST be `suggested-coa` with a `from` of a TTP in the passed list and a `to` of a COA in the response COAs. These relationships are used to done applicability of the COA to which TTPs.  
+**Request Params:** ```array<ttp id>```
+**Response**
+
+```json
+{
+  "courses_of_action": {"$ref": "/stix/course-of-action"}
+  "relationships": {
+    "type": "array",
+    "items": {
+      "type": {"$ref": "/stix/relationship"}
+    }
+  }
+}
+```
