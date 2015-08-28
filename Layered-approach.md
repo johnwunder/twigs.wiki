@@ -37,11 +37,6 @@ In the current STIX "abstract" data model there are many implementation details:
 
 It also makes it easier to drive feedback at the appropriate level: analysts focus on the abstract data model (and define requirements for the implementation), developers focus on the implementation details.
 
-## Issues/Concerns
-
-* References: How do you specify an ID relationship if the ID is in the implementation details? *Solved by using observable_ref as the field name rather than ID*
-* It's difficult to inject implementation details lower than the top-level object in this approach. Things get messier.
-
 # Bound data model
 
 Each top-level object in the data model is bound to a specific JSON representation via the JSON-binding specification. This contains all of the fields from the abstract data model for that object plus implementation details common to all top-level objects.
@@ -156,7 +151,8 @@ By tying conformance to specific message types you ensure that tools can state *
 
 This also allows for easy specification of "profiles"...because a profile is simply a message type or set of message types. The downside is you can't conform to STIX as a whole, though I would argue you can't really do that anyway now so it's not a downside compared to any realistic scenario.
 
-## Issues/Challenges
+# Issues/Challenges
 
 * How do messages relate to TAXII channels and groups?
+* Do you need to inject implementation details below the level of top-level objects? If so, that might get confusing.
 * Is the approach too complicated? Potentially, but I think that can be mitigated by transparently including the higher layers in the lower layers so people implementing the lower layers don't even really need to know the high layers exist. This could be done automatically if we use compatible modeling tools.
