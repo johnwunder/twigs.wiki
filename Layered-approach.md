@@ -1,7 +1,7 @@
 In this approach, the CTI data specifications (STIX and CybOX) are represented in 3 layers:
 
 * An abstract data model, containing only cybersecurity domain information
-* A (single) binding of each object in that data model to an implementation in JSON, containing all fields from the abstract data model plus additional implementation details common to all top-level objects
+* A (single) binding of each object in that data model to an implementation in JSON, containing all fields from the abstract data model plus implementation details
 * Many message definitions that leverage the bound data model objects and combine them in various ways
 
 # Abstract Data Model
