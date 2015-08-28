@@ -1,15 +1,15 @@
 In this approach, the CTI data specifications (STIX and CybOX) are represented in 3 layers:
 
-* An abstract data model, containing only cybersecurity domain information
-* A (single) binding of each object in that data model to an implementation in JSON, containing all fields from the abstract data model plus implementation details
-* Many message definitions that leverage the bound data model objects and combine them in various ways
+* An **abstract data model**, containing only cybersecurity domain information
+* A **bound data model**, where each object in the abstract data model is implemented in JSON and extended with information to enable automated exchange
+* Many **message definitions** that leverage the bound data model objects and combine them in various ways
 
 # Abstract Data Model
 Each top-level object in the Twigs data model is defined in a representation-independent format. These definitions include:
 
 * the properties of that object
 * the relationships from that object to other top-level objects
-* required fields
+* required properties
 
 The abstract data model has no conformance requirements and is never directly implemented in tooling.
 
@@ -48,9 +48,7 @@ This is not an exact list, but the bound data model would contain something like
 * markings
 * information_source
 
-The binding is applied to all top-level objects identically. Indicators get the same implementation fields as campaigns, threat actors, COAs, etc.
-
-Much like the independent data model, the bound data model is not implemented in tooling and has no conformance requirements.
+The binding is applied to all top-level objects identically. Indicators get the same implementation fields as campaigns, threat actors, COAs, etc. Much like the independent data model, the bound data model is not implemented in tooling and has no conformance requirements.
 
 ## Example - Incident
 
